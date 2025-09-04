@@ -1,0 +1,11 @@
+
+> bullshit-catcher-proxy@1.0.0 dev
+> node src/server.mjs
+
+
+LLM Bullshit-Catcher Proxy up on :8787
+Events: http://localhost:8787/events
+State : http://localhost:8787/sot/state
+
+Auth  : Bearer pa52e4d41b7c8ff589ff697fc97f1c7c657831bd3e510cdcf51ba23556fca22b3
+

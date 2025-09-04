@@ -1,0 +1,45 @@
+{
+  "name": "@nobull/monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NoBull AI - Evidence-Based AI Development Platform",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/christophbertsch/nobull-ai.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "plugins/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm install && npm run build",
+    "build": "npm run build --workspaces",
+    "dev": "npm run dev --workspace=@nobull/core",
+    "test": "npm run test --workspaces",
+    "lint": "eslint . --fix",
+    "format": "prettier --write .",
+    "clean": "rm -rf node_modules packages/*/node_modules plugins/*/node_modules",
+    "release": "changeset publish",
+    "dev:setup": "cp .env.example .env && npm run bootstrap"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "lerna": "^8.0.0"
+  },
+  "keywords": [
+    "ai",
+    "evidence-based",
+    "llm-proxy",
+    "gamification",
+    "developer-tools",
+    "open-source"
+  ],
+  "author": "NoBull AI Contributors",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/christophbertsch/nobull-ai/issues"
+  },
+  "homepage": "https://nobull.ai"
+}

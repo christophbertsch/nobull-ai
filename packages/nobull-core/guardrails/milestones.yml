@@ -1,0 +1,7 @@
+version: 1
+project: "visual-transformation"
+milestones:
+  - { id: 1, key: "build-baseline", desc: "Clean install & build", requires: [] }
+  - { id: 2, key: "pptr-smoke", desc: "Puppeteer headless smoke", requires: [1] }
+  - { id: 3, key: "api-health", desc: "Server health JSON", requires: [2] }
+  - { id: 4, key: "ui-analyze-e2e", desc: "Analyze flow + screenshot", requires: [3] }

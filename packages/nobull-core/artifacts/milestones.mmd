@@ -1,0 +1,41 @@
+flowchart LR
+  M1["1. build-baseline"]:::S1
+  M2["2. pptr-smoke"]:::S2
+  M3["3. api-health"]:::S3
+  M4["4. ui-analyze-e2e"]:::S4
+  M5["5. clone-repo"]:::S5
+  M6["6. transform"]:::S6
+  M7["7. visual-diff"]:::S7
+  M8["8. commit"]:::S8
+  M9["9. docs"]:::S9
+  M10["10. done"]:::S10
+  M1-->M2
+  M2-->M3
+  M3-->M4
+  M4-->M5
+  M5-->M6
+  M6-->M7
+  M7-->M8
+  M8-->M9
+  M9-->M10
+
+  class M1 S1;
+  classDef S1 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M2 S2;
+  classDef S2 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M3 S3;
+  classDef S3 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M4 S4;
+  classDef S4 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M5 S5;
+  classDef S5 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M6 S6;
+  classDef S6 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M7 S7;
+  classDef S7 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M8 S8;
+  classDef S8 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M9 S9;
+  classDef S9 fill:#f3f4f6,stroke:#333,stroke-width:1px;
+  class M10 S10;
+  classDef S10 fill:#f3f4f6,stroke:#333,stroke-width:1px;
