@@ -1,0 +1,27 @@
+{
+  "name": "@nobull/core",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node src/server.mjs",
+    "tui": "node cli/tui.mjs",
+    "smoke": "node scripts/pptr-smoke.mjs",
+    "mermaid": "node scripts/mermaid-generate.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.6.0",
+    "blessed": "^0.1.81",
+    "chalk": "^5.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "eventsource": "^2.0.2",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
+    "yaml": "^2.5.1"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^10.9.1",
+    "puppeteer": "^24.1.0"
+  }
+}

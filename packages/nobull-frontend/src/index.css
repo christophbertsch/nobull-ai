@@ -1,0 +1,257 @@
+/* Anthropic-Inspired Warm Minimalism Design System */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Anthropic's Warm Minimalist Color Palette */
+  --color-warm-white: #fefcf8;
+  --color-cream: #faf7f0;
+  --color-soft-beige: #f5f2ea;
+  --color-sage-light: #f1f3ee;
+  --color-sage: #ebeee6;
+  --color-sage-medium: #dde2d5;
+  --color-sage-dark: #c8cfc0;
+  
+  /* Refined Neutrals - Warmer than pure grays */
+  --color-neutral-50: #fcfbf8;
+  --color-neutral-100: #f7f5f1;
+  --color-neutral-200: #ede9e3;
+  --color-neutral-300: #ddd7cf;
+  --color-neutral-400: #c4bdb3;
+  --color-neutral-500: #a59d91;
+  --color-neutral-600: #847c70;
+  --color-neutral-700: #5d564d;
+  --color-neutral-800: #3d372f;
+  --color-neutral-900: #1f1c17;
+  --color-charcoal: #1a1815;
+  --color-black: #0f0e0c;
+  
+  /* Warm, Sophisticated Accents */
+  --color-accent-sage: #9da594;
+  --color-accent-terracotta: #c49a7b;
+  --color-accent-warm-gray: #b8aca0;
+  --color-accent-sage-dark: #7d8873;
+  --color-success: #7a8b6f;
+  --color-warning: #c4a373;
+  --color-error: #b8726b;
+  --color-focus: #9da594;
+  
+  /* Anthropic-Inspired Typography */
+  --font-serif: 'Source Serif 4', 'Crimson Text', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+  
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  
+  /* Spacing Scale */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+  
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Typography Settings */
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Base Colors - Warmer foundation */
+  color: var(--color-neutral-800);
+  background-color: var(--color-warm-white);
+}
+
+/* Warm Dark Theme */
+[data-theme="dark"] {
+  --color-warm-white: #1f1c17;
+  --color-cream: #1a1815;
+  --color-soft-beige: #1e1b16;
+  --color-sage-light: #1d1a15;
+  --color-sage: #1a1815;
+  --color-sage-medium: #161410;
+  --color-sage-dark: #12100d;
+  
+  --color-neutral-50: #1a1815;
+  --color-neutral-100: #1f1c17;
+  --color-neutral-200: #2a261f;
+  --color-neutral-300: #3d372f;
+  --color-neutral-400: #5d564d;
+  --color-neutral-500: #847c70;
+  --color-neutral-600: #a59d91;
+  --color-neutral-700: #c4bdb3;
+  --color-neutral-800: #ede9e3;
+  --color-neutral-900: #fefcf8;
+  
+  color: var(--color-neutral-700);
+  background-color: var(--color-warm-white);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top left, var(--color-cream) 0%, var(--color-warm-white) 35%, var(--color-sage-light) 100%);
+  color: var(--color-neutral-800);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  transition: all var(--transition-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-4) 0;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--color-neutral-900);
+}
+
+h1 {
+  font-size: var(--text-5xl);
+  font-weight: 600;
+  margin-bottom: var(--space-8);
+}
+
+h2 {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--space-6);
+}
+
+h3 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-5);
+}
+
+h4 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+}
+
+h5 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+}
+
+h6 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+p {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-neutral-700);
+}
+
+[data-theme="dark"] p {
+  color: var(--color-neutral-600);
+}
+
+/* Links */
+a {
+  color: var(--color-neutral-800);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-sage);
+  text-underline-offset: 0.125em;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--color-charcoal);
+  text-decoration-color: var(--color-neutral-700);
+}
+
+[data-theme="dark"] a {
+  color: var(--color-neutral-700);
+  text-decoration-color: var(--color-accent-sage);
+}
+
+[data-theme="dark"] a:hover {
+  color: var(--color-neutral-800);
+  text-decoration-color: var(--color-neutral-600);
+}
+
+/* Base components will be defined in App.css */
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  :root {
+    --text-5xl: 2.5rem;  /* 40px */
+    --text-4xl: 2rem;    /* 32px */
+    --text-3xl: 1.5rem;  /* 24px */
+  }
+  
+  body {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-accent-sage);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

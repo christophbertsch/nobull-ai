@@ -1,0 +1,19 @@
+name: guardrails
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: npm ci
+      - run: npm run smoke
+      - run: NOBULL_API_KEY=ci-key npm run dev & sleep 2
+      - run: curl -sf -H "Authorization: Bearer ci-key" http://localhost:8787/health
+      - run: |
+          code=$(curl -s -o out.json -w "%{http_code}" -H "Authorization: Bearer ci-key" -H 'content-type: application/json' \
+            -d '{"prompt":"status"}' http://localhost:8787/proxy/respond)
+          test "$code" = "200"
+      - uses: actions/upload-artifact@v4
+        with: { name: artifacts, path: artifacts/** }

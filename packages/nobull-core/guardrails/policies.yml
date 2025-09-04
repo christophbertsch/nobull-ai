@@ -1,0 +1,13 @@
+rules:
+  build-baseline:
+    commands: ["npm ci", "npm run build"]
+    artifacts: [{ path: "dist/**", required: true }]
+  pptr-smoke:
+    commands: ["node scripts/pptr-smoke.mjs"]
+    artifacts: [{ path: "tmp/example.png", required: true, min_bytes: 5000 }]
+  api-health:
+    commands: ["curl -sf http://localhost:3008/health > artifacts/health.json"]
+    artifacts: [{ path: "artifacts/health.json", json_must_match: "$.ok == true" }]
+  ui-analyze-e2e:
+    commands: ["node e2e/analyze.spec.mjs"]
+    artifacts: [{ path: "artifacts/ui-analyze.png", required: true, min_bytes: 10000 }]
