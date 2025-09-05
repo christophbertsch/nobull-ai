@@ -6,7 +6,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const headers: Record<string, string> = {
     'authorization': `Bearer ${key}`,
     'content-type': 'application/json',
-    ...(init.headers || {}),
+    ...(init.headers as Record<string, string> || {}),
   };
 
   if (githubUsername) {

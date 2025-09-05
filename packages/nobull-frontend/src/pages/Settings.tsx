@@ -109,6 +109,7 @@ export default function Settings() {
                     type={showApiKey ? 'text' : 'password'}
                     value={apiKey}
                     readOnly
+                    data-testid="current-api-key-display"
                     className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-600 text-gray-900 dark:text-white"
                     placeholder="No API key set"
                   />
@@ -127,6 +128,7 @@ export default function Settings() {
                   value={tempApiKey}
                   onChange={(e) => setTempApiKey(e.target.value)}
                   placeholder="Enter new API key..."
+                  data-testid="new-api-key-input"
                   className="flex-1 p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 />
                 <button

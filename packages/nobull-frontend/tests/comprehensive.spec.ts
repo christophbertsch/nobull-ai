@@ -1,15 +1,54 @@
 import { test, expect, Page } from '@playwright/test';
 
+// Test configuration constants
+const TEST_CONFIG = {
+  BACKEND_URL: 'http://localhost:8787',
+  FRONTEND_URL: 'http://localhost:5176',
+  TEST_API_KEY: 'test-api-key',
+  TIMEOUTS: {
+    MODAL_WAIT: 2000,
+    INTERACTION_DELAY: 500,
+    ELEMENT_INTERACTION: 2000,
+    PAGE_LOAD: 5000
+  }
+} as const;
+
+// Helper functions for better test maintainability
+const setupApiKey = async (page: Page) => {
+  try {
+    const modal = page.locator('text=Authentication');
+    if (await modal.isVisible({ timeout: TEST_CONFIG.TIMEOUTS.MODAL_WAIT })) {
+      const apiKeyInput = page.locator('[data-testid="api-key-modal-input"]');
+      await apiKeyInput.fill(TEST_CONFIG.TEST_API_KEY);
+      await page.locator('[data-testid="api-key-modal-save-button"]').click();
+      await expect(modal).not.toBeVisible();
+    }
+  } catch (error) {
+    // Modal might not be present, continue
+  }
+};
+
+const interactWithElement = async (element: any, elementType: string, text: string | null, elementIndex: number) => {
+  try {
+    if (elementType === 'input') {
+      await element.fill('test-input');
+    } else {
+      await element.click({ timeout: TEST_CONFIG.TIMEOUTS.ELEMENT_INTERACTION });
+    }
+    await new Promise(resolve => setTimeout(resolve, TEST_CONFIG.TIMEOUTS.INTERACTION_DELAY));
+  } catch (error) {
+    console.log(`Could not interact with ${elementType} ${elementIndex + 1}: "${text}": ${error}`);
+  }
+};
+
 test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
-  const BACKEND_URL = 'http://localhost:8787';
-  const FRONTEND_URL = 'http://localhost:5177';
-  
   test.beforeEach(async ({ page }) => {
-    // Navigate to the app
-    await page.goto(FRONTEND_URL);
-    
-    // Wait for the app to load
+    // Navigate to the app and wait for it to load
+    await page.goto(TEST_CONFIG.FRONTEND_URL);
     await page.waitForLoadState('networkidle');
+    
+    // Set up API key if modal is present
+    await setupApiKey(page);
   });
 
   test('should load homepage and verify all navigation elements', async ({ page }) => {
@@ -17,7 +56,9 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
     await expect(page).toHaveTitle(/Vite \+ React \+ TS/);
     
     // Check if the app shell loads
-    await page.waitForSelector('[data-testid="app-shell"], nav, header, main', { timeout: 5000 });
+    await page.waitForSelector('[data-testid="app-shell"], nav, header, main', { 
+      timeout: TEST_CONFIG.TIMEOUTS.PAGE_LOAD 
+    });
     
     // Take a screenshot of the initial state
     await page.screenshot({ path: 'test-results/01-homepage-initial.png', fullPage: true });
@@ -25,7 +66,7 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
 
   test('should navigate to Dashboard page and interact with all elements', async ({ page }) => {
     // Navigate to Dashboard (should be default route)
-    await page.goto(`${FRONTEND_URL}/`);
+    await page.goto(`${TEST_CONFIG.FRONTEND_URL}/`);
     await page.waitForLoadState('networkidle');
     
     // Look for dashboard elements - may vary based on implementation
@@ -44,13 +85,7 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
       if (isVisible) {
         const buttonText = await button.textContent();
         console.log(`Clicking button ${i + 1}: "${buttonText}"`);
-        
-        try {
-          await button.click({ timeout: 2000 });
-          await page.waitForTimeout(500); // Wait for any animations/changes
-        } catch (error) {
-          console.log(`Could not click button "${buttonText}": ${error}`);
-        }
+        await interactWithElement(button, 'button', buttonText, i);
       }
     }
     
@@ -58,7 +93,7 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
   });
 
   test('should navigate to Milestones page and test all functionality', async ({ page }) => {
-    await page.goto(`${FRONTEND_URL}/milestones`);
+    await page.goto(`${TEST_CONFIG.FRONTEND_URL}/milestones`);
     await page.waitForLoadState('networkidle');
     
     // Wait for milestones content to load
@@ -81,16 +116,12 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
         
         console.log(`Interacting with ${tagName}${type ? `[type="${type}"]` : ''}: "${text}"`);
         
-        try {
-          if (tagName === 'input' && (type === 'text' || type === 'email' || type === 'password')) {
-            await element.fill('test-input');
-          } else {
-            await element.click({ timeout: 2000 });
-          }
-          await page.waitForTimeout(500);
-        } catch (error) {
-          console.log(`Could not interact with element: ${error}`);
-        }
+        await interactWithElement(
+          element, 
+          tagName === 'input' && (type === 'text' || type === 'email' || type === 'password') ? 'input' : tagName, 
+          text, 
+          i
+        );
       }
     }
     
@@ -98,17 +129,17 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
   });
 
   test('should navigate to Settings page and test all functionality', async ({ page }) => {
-    await page.goto(`${FRONTEND_URL}/settings`);
+    await page.goto(`${TEST_CONFIG.FRONTEND_URL}/settings`);
     await page.waitForLoadState('networkidle');
     
     // Wait for settings content to load
     await page.waitForTimeout(1000);
     
-    // Test form inputs and settings controls
-    const inputs = page.locator('input, select, textarea');
+    // Test form inputs and settings controls (excluding read-only inputs)
+    const inputs = page.locator('input:not([readonly]), select, textarea');
     const inputCount = await inputs.count();
     
-    console.log(`Found ${inputCount} input elements on Settings page`);
+    console.log(`Found ${inputCount} editable input elements on Settings page`);
     
     for (let i = 0; i < inputCount; i++) {
       const input = inputs.nth(i);
@@ -117,6 +148,7 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
       if (isVisible) {
         const type = await input.getAttribute('type');
         const tagName = await input.evaluate(el => el.tagName.toLowerCase());
+        const testId = await input.getAttribute('data-testid');
         
         try {
           if (type === 'checkbox' || type === 'radio') {
@@ -130,13 +162,22 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
               await input.selectOption({ index: 1 });
             }
           } else if (tagName === 'textarea' || type === 'text' || type === 'email' || type === 'password') {
-            await input.fill('test-setting-value');
+            // Use appropriate test value based on input type
+            if (testId === 'new-api-key-input') {
+              await input.fill('test-api-key-value');
+            } else if (type === 'url') {
+              await input.fill(TEST_CONFIG.BACKEND_URL);
+            } else if (type === 'text') {
+              await input.fill('test-username');
+            } else {
+              await input.fill('test-setting-value');
+            }
           }
           
-          console.log(`Filled ${tagName}${type ? `[type="${type}"]` : ''}`);
+          console.log(`Filled ${tagName}${type ? `[type="${type}"]` : ''}${testId ? ` (${testId})` : ''}`);
           await page.waitForTimeout(300);
         } catch (error) {
-          console.log(`Could not fill input: ${error}`);
+          console.log(`Could not fill input ${testId || 'unknown'}: ${error.message}`);
         }
       }
     }
@@ -153,12 +194,7 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
         const buttonText = await button.textContent();
         console.log(`Clicking settings button: "${buttonText}"`);
         
-        try {
-          await button.click({ timeout: 2000 });
-          await page.waitForTimeout(500);
-        } catch (error) {
-          console.log(`Could not click settings button: ${error}`);
-        }
+        await interactWithElement(button, 'button', buttonText, i);
       }
     }
     
@@ -166,20 +202,20 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
   });
 
   test('should test navigation between all pages', async ({ page }) => {
-    const pages = [
+    const testPages = [
       { name: 'Dashboard', path: '/' },
       { name: 'Milestones', path: '/milestones' },
       { name: 'Settings', path: '/settings' }
-    ];
+    ] as const;
     
-    for (const pageDef of pages) {
+    for (const pageDef of testPages) {
       console.log(`Navigating to ${pageDef.name}`);
-      await page.goto(`${FRONTEND_URL}${pageDef.path}`);
+      await page.goto(`${TEST_CONFIG.FRONTEND_URL}${pageDef.path}`);
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(1000);
       
       // Verify we're on the correct page by checking URL
-      expect(page.url()).toContain(pageDef.path === '/' ? FRONTEND_URL : pageDef.path);
+      expect(page.url()).toContain(pageDef.path === '/' ? TEST_CONFIG.FRONTEND_URL : pageDef.path);
       
       // Take a screenshot of each page
       await page.screenshot({ 
@@ -191,14 +227,14 @@ test.describe('NoBull AI Frontend Comprehensive Test Suite', () => {
 
   test('should test backend integration and API calls', async ({ page }) => {
     // Navigate to Dashboard
-    await page.goto(`${FRONTEND_URL}/`);
+    await page.goto(`${TEST_CONFIG.FRONTEND_URL}/`);
     await page.waitForLoadState('networkidle');
     
     // Listen for API calls to the backend
     const apiCalls: string[] = [];
     
     page.on('request', request => {
-      if (request.url().includes('localhost:8787') || request.url().includes(BACKEND_URL)) {
+      if (request.url().includes('localhost:8787') || request.url().includes(TEST_CONFIG.BACKEND_URL)) {
         apiCalls.push(`${request.method()} ${request.url()}`);
         console.log(`API Call: ${request.method()} ${request.url()}`);
       }
