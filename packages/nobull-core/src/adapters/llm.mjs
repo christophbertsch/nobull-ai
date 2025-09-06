@@ -1,33 +1,23 @@
 import fs from 'fs';
 import fetch from 'node-fetch';
 
-export async function callLLM(userPrompt) {
+export async function callLLM(userPrompt, customSystemPrompt = null) {
   // Check for real LLM integration
   const openaiKey = process.env.OPENAI_API_KEY;
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   
   if (openaiKey) {
-    return await callOpenAI(userPrompt, openaiKey);
+    return await callOpenAI(userPrompt, openaiKey, customSystemPrompt);
   } else if (anthropicKey) {
-    return await callAnthropic(userPrompt, anthropicKey);
+    return await callAnthropic(userPrompt, anthropicKey, customSystemPrompt);
   } else {
-    return demoResponse(userPrompt);
+    return demoResponse(userPrompt, customSystemPrompt);
   }
 }
 
-async function callOpenAI(prompt, apiKey) {
+async function callOpenAI(prompt, apiKey, customSystemPrompt = null) {
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'gpt-4',
-        messages: [{ 
-          role: 'user', 
-          content: `You are a NoBull proxy assistant. Respond in this exact JSON format with evidence:
+    const defaultSystemPrompt = `You are a NoBull proxy assistant. Respond in this exact JSON format with evidence:
 {
   "message": "Your response message",
   "claims": [
@@ -40,10 +30,28 @@ async function callOpenAI(prompt, apiKey) {
       ]
     }
   ]
-}
+}`;
 
-User prompt: ${prompt}` 
-        }],
+    const systemPrompt = customSystemPrompt || defaultSystemPrompt;
+    
+    const messages = customSystemPrompt 
+      ? [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: prompt }
+        ]
+      : [
+          { role: 'user', content: `${systemPrompt}\n\nUser prompt: ${prompt}` }
+        ];
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'gpt-4',
+        messages,
         max_tokens: 1000
       })
     });
@@ -83,8 +91,11 @@ User prompt: ${prompt}`
   }
 }
 
-async function callAnthropic(prompt, apiKey) {
+async function callAnthropic(prompt, apiKey, customSystemPrompt = null) {
   try {
+    const defaultSystemPrompt = "Respond in NoBull JSON format with evidence.";
+    const systemPrompt = customSystemPrompt || defaultSystemPrompt;
+    
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -95,9 +106,10 @@ async function callAnthropic(prompt, apiKey) {
       body: JSON.stringify({
         model: 'claude-3-sonnet-20240229',
         max_tokens: 1000,
+        system: systemPrompt,
         messages: [{ 
           role: 'user', 
-          content: `Respond in NoBull JSON format with evidence. User: ${prompt}` 
+          content: prompt
         }]
       })
     });
@@ -135,7 +147,7 @@ async function callAnthropic(prompt, apiKey) {
   }
 }
 
-function demoResponse(userPrompt) {
+function demoResponse(userPrompt, customSystemPrompt = null) {
   // Always refresh artifacts from tmp
   const demoShot = 'artifacts/example.png';
   const tmpShot = 'tmp/example.png';
@@ -157,12 +169,19 @@ function demoResponse(userPrompt) {
     };
   }
   
+  // Enhanced demo response based on custom prompt context
+  const baseMessage = customSystemPrompt 
+    ? `NoBull response optimized with A/B tested prompt variant`
+    : "Production-ready NoBull Proxy with evidence-based response";
+  
   return {
-    message: "Production-ready NoBull Proxy with evidence-based response",
+    message: baseMessage,
     claims: [
       {
         id: "c1",
-        text: "System operational with artifact evidence",
+        text: customSystemPrompt 
+          ? "System operational with A/B tested optimization variant" 
+          : "System operational with artifact evidence",
         severity: "info",
         evidence: [
           { type: "artifact", path: demoShot, minBytes: 5000, maxAgeSec: 300 }, // 5 min max age

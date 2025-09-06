@@ -5,9 +5,9 @@
 ### 🔑 API Keys & Credentials
 ```bash
 # Required Environment Variables (provide these):
-export NOBULL_API_KEY="pa52e4d41b7c8ff589ff697fc97f1c7c657831bd3e510cdcf51ba23556fca22b3"        
-export OPENAI_API_KEY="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"           
-export ANTHROPIC_API_KEY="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"               
+export NOBULL_API_KEY="your-production-nobull-api-key-here"        
+export OPENAI_API_KEY="your-production-openai-key-here"           
+export ANTHROPIC_API_KEY="your-production-anthropic-key-here"               
 
 # Optional (for enhanced security):
 export DATABASE_ENCRYPTION_KEY="another-32-byte-key" # For encrypting SQLite data
@@ -95,9 +95,9 @@ SyslogIdentifier=nobull-proxy
 # Environment
 Environment=NODE_ENV=production
 Environment=SOT_PROXY_PORT=8787
-NOBULL_API_KEY=a52e4d41b7c8ff589ff697fc97f1c7c657831bd3e510cdcf51ba23556fca22b3
-OPENAI_API_KEY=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
-ANTHROPIC_API_KEY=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
+Environment=NOBULL_API_KEY=your-production-nobull-api-key-here
+Environment=OPENAI_API_KEY=your-production-openai-key-here
+Environment=ANTHROPIC_API_KEY=your-production-anthropic-key-here
 
 [Install]
 WantedBy=multi-user.target
@@ -124,7 +124,7 @@ server {
     limit_req zone=proxy burst=5 nodelay;
     
     location / {
-        proxy_pass http://127.0.0.1:8787;
+        proxy_pass http://127.0.0.1:8787; # Internal proxy to application server
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -210,12 +210,12 @@ app.get('/health', (_req, res) => {
 # /opt/nobull-proxy/.env (never commit this)
 NODE_ENV=production
 SOT_PROXY_PORT=8787
-NOBULL_API_KEY=prod_abcd1234567890abcdef1234567890ab
-OPENAI_API_KEY=sk-proj-abcd1234...
-ANTHROPIC_API_KEY=sk-ant-api01-abcd1234...
+NOBULL_API_KEY=your-actual-production-key-here
+OPENAI_API_KEY=sk-proj-your-actual-key-here
+ANTHROPIC_API_KEY=sk-ant-api01-your-actual-key-here
 
 # Database encryption
-DATABASE_ENCRYPTION_KEY=def567890abcdef1234567890abcdef12
+DATABASE_ENCRYPTION_KEY=your-32-byte-encryption-key-here
 
 # CORS origins
 ALLOWED_ORIGINS=https://Christophs-MacBook-Pro-2.local,https://app.Christophs-MacBook-Pro-2.local

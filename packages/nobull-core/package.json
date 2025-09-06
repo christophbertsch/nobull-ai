@@ -7,7 +7,16 @@
     "dev": "node src/server.mjs",
     "tui": "node cli/tui.mjs",
     "smoke": "node scripts/pptr-smoke.mjs",
-    "mermaid": "node scripts/mermaid-generate.mjs"
+    "mermaid": "node scripts/mermaid-generate.mjs",
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=api-smoke",
+    "test:auth": "playwright test --project=auth",
+    "test:a11y": "playwright test --project=accessibility",
+    "test:performance": "playwright test --project=performance",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:quality-gates": "npm run production-check && npm run test",
+    "production-check": "node scripts/check-production-readiness.cjs"
   },
   "dependencies": {
     "better-sqlite3": "^9.6.0",
@@ -18,10 +27,16 @@
     "eventsource": "^2.0.2",
     "express": "^4.19.2",
     "node-fetch": "^3.3.2",
+    "sqlite3": "^5.1.7",
+    "uuid": "^12.0.0",
     "yaml": "^2.5.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
     "@mermaid-js/mermaid-cli": "^10.9.1",
-    "puppeteer": "^24.1.0"
+    "@playwright/test": "^1.55.0",
+    "playwright": "^1.55.0",
+    "puppeteer": "^24.1.0",
+    "wait-on": "^8.0.1"
   }
 }
